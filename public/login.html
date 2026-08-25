@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - GTA SA Roleplay</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .login-container {
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid #00d4ff;
+      padding: 3rem;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+    }
+
+    .login-container h1 {
+      text-align: center;
+      color: #00d4ff;
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      color: #00d4ff;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #00d4ff;
+      color: #fff;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      box-shadow: 0 0 10px #00d4ff;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: linear-gradient(135deg, #00d4ff, #0099cc);
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px #00d4ff;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #b0b0b0;
+    }
+
+    .register-link a {
+      color: #00d4ff;
+      text-decoration: none;
+    }
+
+    .error {
+      color: #ff4444;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>🎮 GTA SA RP - Login</h1>
+    <form id="loginForm">
+      <div id="errorMsg" class="error"></div>
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Emaili juaj" required>
+      </div>
+      <div class="form-group">
+        <label>Fjëlëkalim:</label>
+        <input type="password" id="password" placeholder="Fjëlëkalimi juaj" required>
+      </div>
+      <button type="submit" class="btn">Hyr</button>
+    </form>
+    <div class="register-link">
+      Nuk keni llogari? <a href="/register.html">Regjistrohu këtu</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          localStorage.setItem('token', data.token);
+          window.location.href = '/ucp';
+        } else {
+          document.getElementById('errorMsg').textContent = data.message;
+        }
+      } catch (error) {
+        document.getElementById('errorMsg').textContent = 'Gabim serveri';
+      }
+    });
+  </script>
+</body>
+</html>

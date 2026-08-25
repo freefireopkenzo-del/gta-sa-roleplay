@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTA SA Roleplay - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">🎮 GTA SA Roleplay</div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="#players">Players</a></li>
+        <li><a href="#rules">Rregullat</a></li>
+        <li><a href="/ucp">UCP</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>🌃 GTA San Andreas Roleplay</h1>
+      <p>Bashkohuni me më të mirën Roleplay serverin në Shqipëri!</p>
+      <button onclick="window.location.href='/ucp'" class="btn-primary">Hyr në UCP</button>
+    </div>
+  </header>
+
+  <section id="players" class="section">
+    <div class="container">
+      <h2>👥 Top Players</h2>
+      <div id="playersList" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="rules" class="section">
+    <div class="container">
+      <h2>📋 Rregullat e Serverit</h2>
+      <ul>
+        <li>❌ Nuk duhet të përdorni hack/cheat</li>
+        <li>❌ Nuk duhet të freki lojërat në borxh</li>
+        <li>✅ Respektoni të gjithë lojtarët</li>
+        <li>✅ Ndiqni komandat e Administratorit</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 GTA SA Roleplay Server. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Shfaq lojtarët
+    fetch('/api/players')
+      .then(res => res.json())
+      .then(players => {
+        const playersList = document.getElementById('playersList');
+        players.forEach(player => {
+          playersList.innerHTML += `
+            <div class="card">
+              <h3>${player.username}</h3>
+              <p>Level: ${player.level}</p>
+              <p>Koha e lojës: ${player.playtime}</p>
+              <p>Fraksioni: ${player.faction}</p>
+            </div>
+          `;
+        });
+      })
+      .catch(err => console.error('Error:', err));
+  </script>
+</body>
+</html>

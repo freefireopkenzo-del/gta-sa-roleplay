@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UCP Panel - GTA SA Roleplay</title>
+  <link rel="stylesheet" href="css/ucp.css">
+</head>
+<body>
+  <div class="ucp-container">
+    <div class="sidebar">
+      <div class="logo">UCP Panel</div>
+      <ul class="menu">
+        <li><a href="#dashboard" onclick="showSection('dashboard')">📊 Dashboard</a></li>
+        <li><a href="#characters" onclick="showSection('characters')">🧑 Karakteret</a></li>
+        <li><a href="#inventory" onclick="showSection('inventory')">💼 Inventari</a></li>
+        <li><a href="#settings" onclick="showSection('settings')">⚙️ Ndësimet</a></li>
+        <li><a href="#" onclick="logout()">🚪 Dil</a></li>
+      </ul>
+    </div>
+
+    <div class="main-content">
+      <!-- Dashboard -->
+      <section id="dashboard" class="section active">
+        <h1>📊 Tabloje Kontrolli</h1>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Lojtarë Aktiv</h3>
+            <p class="stat-number" id="activePlayers">-</p>
+          </div>
+          <div class="stat-card">
+            <h3>Karakteret e Tu</h3>
+            <p class="stat-number" id="myCharacters">-</p>
+          </div>
+          <div class="stat-card">
+            <h3>Niveli</h3>
+            <p class="stat-number" id="myLevel">-</p>
+          </div>
+          <div class="stat-card">
+            <h3>Minuta Loje</h3>
+            <p class="stat-number" id="playtime">-</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Characters -->
+      <section id="characters" class="section">
+        <h1>🧑 Karakteret e Tu</h1>
+        <button class="btn-primary" onclick="openCreateCharacter()">+ Krijo Karakter</button>
+        <div id="charactersList" class="list"></div>
+      </section>
+
+      <!-- Inventory -->
+      <section id="inventory" class="section">
+        <h1>💼 Inventari</h1>
+        <div id="inventoryList" class="grid">
+          <p>Inventari juaj është bosh</p>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="settings" class="section">
+        <h1>⚙️ Ndësimet e Llogaris</h1>
+        <form id="settingsForm">
+          <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="email" placeholder="Emaili juaj" required>
+          </div>
+          <div class="form-group">
+            <label>Fjëlëkalim i Ri:</label>
+            <input type="password" id="newPassword" placeholder="Fjëlëkalim i ri (në bosh për të mos ndryshuar)">
+          </div>
+          <button type="submit" class="btn-primary">Ruaj Ndryshimet</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/ucp.js"></script>
+</body>
+</html>
