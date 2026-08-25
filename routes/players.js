@@ -1,32 +1,63 @@
 const express = require('express');
 const router = express.Router();
+const pool = require('../config/database');
 
-const players = [
-  { id: 1, username: 'CJ_Gaming', level: 45, playtime: '200h', faction: 'Grove Street Families' },
-  { id: 2, username: 'Officer_Mike', level: 38, playtime: '150h', faction: 'LSPD' },
-  { id: 3, username: 'Dealer_Tony', level: 52, playtime: '350h', faction: 'Vagos Gang' }
-];
-
-// Tüm oyuncuları getir
-router.get('/', (req, res) => {
-  res.json(players);
+// Get all players
+router.get('/', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    const [players] = await connection.query('SELECT * FROM players LIMIT 100');
+    connection.release();
+    res.json(players);
+  } catch (error) {
+    console.error('Error fetching players:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
 });
 
-// Belirli oyuncuyu getir
-router.get('/:id', (req, res) => {
-  const player = players.find(p => p.id === parseInt(req.params.id));
-  if (!player) return res.status(404).json({ message: 'Oyuncu bulunamadı' });
-  res.json(player);
+// Get single player
+router.get('/:id', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    const [player] = await connection.query('SELECT * FROM players WHERE id = ?', [req.params.id]);
+    connection.release();
+    
+    if (player.length === 0) {
+      return res.status(404).json({ message: 'Oyuncu bulunamadi' });
+    }
+    
+    res.json(player[0]);
+  } catch (error) {
+    console.error('Error fetching player:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
 });
 
-// Oyuncu ekle (Admin)
-router.post('/', (req, res) => {
-  const newPlayer = {
-    id: players.length + 1,
-    ...req.body
-  };
-  players.push(newPlayer);
-  res.status(201).json(newPlayer);
+// Create player
+router.post('/', async (req, res) => {
+  try {
+    const { user_id, username, level, playtime, faction } = req.body;
+    const connection = await pool.getConnection();
+    
+    const [result] = await connection.query(
+      'INSERT INTO players (user_id, username, level, playtime, faction) VALUES (?, ?, ?, ?, ?)',
+      [user_id, username, level || 1, playtime || 0, faction]
+    );
+    
+    connection.release();
+    
+    res.status(201).json({
+      id: result.insertId,
+      user_id,
+      username,
+      level,
+      playtime,
+      faction
+    });
+  } catch (error) {
+    console.error('Error creating player:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
 });
 
 module.exports = router;
